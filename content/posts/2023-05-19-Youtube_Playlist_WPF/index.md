@@ -16,7 +16,7 @@ A big pattern idea of WPF is the separation of the Data and the View. This means
 I'm going to have class that handles the storage of the playlist, and the currently playing items.
 
 <div class="embed-youtube">
-<iframe width="100%" height="100%" src="https://www.youtube.com/embed/gMWKvrkz-mQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="100%" height="100%" src="https://www.youtube.com/embed/gMWKvrkz-mQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
 ## Laying the ground work

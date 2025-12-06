@@ -17,7 +17,7 @@ This is Phase 3 of the Card Player series I have been blogging about. I am attem
 [https://github.com/Corey255A1/PlayingCardsNeuralNet/blob/master/PlayingCardID/PlayingCardID/Solitaire.py](https://github.com/Corey255A1/PlayingCardsNeuralNet/blob/master/PlayingCardID/PlayingCardID/Solitaire.py)
 
 <div class="embed-youtube">
-<iframe width="100%" height="100%" src="https://www.youtube.com/embed/nR2Lse6cak4" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="100%" height="100%" src="https://www.youtube.com/embed/nR2Lse6cak4" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
 

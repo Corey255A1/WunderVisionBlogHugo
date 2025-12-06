@@ -9,7 +9,7 @@ tags: ["Unreal","Cesium","Photogrammetry"]
 # Introduction
 
 <div class="embed-youtube">
-<iframe width="100%" height="100%" src="https://www.youtube.com/embed/-UvXZY7Z9VI?si=m6rfaWlSjqeYyVl9" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="100%" height="100%" src="https://www.youtube.com/embed/-UvXZY7Z9VI?si=m6rfaWlSjqeYyVl9" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
 After just coming back from a cruise on Royal Caribbean's Allure of the Seas, I wanted to get a feel for how large this ship was compared to my hometown. 

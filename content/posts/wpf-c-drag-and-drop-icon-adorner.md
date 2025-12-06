@@ -9,7 +9,7 @@ tags: ["WPF","C#"]
 At work I was implementing a control that had drag and drop capability and I wanted to add a preview of the object as it dragged along. This turned into a frustrating dig through overly complicated examples and not so great documentation in MSDN. I didn't want to have to write a whole bunch of extraneous code that I believed couldn't have been necessary to implement a bare-minimum drag and drop preview. 
 
 <div class="embed-youtube">
-<iframe width="100%" height="100%" src="https://www.youtube.com/embed/oC3DuSahiZc" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="100%" height="100%" src="https://www.youtube.com/embed/oC3DuSahiZc" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
 Here is all of the code and solution referenced in the blog post: [Source Code](https://github.com/Corey255A1/WPFDragAndDrop)

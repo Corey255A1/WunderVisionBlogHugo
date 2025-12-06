@@ -8,7 +8,7 @@ tags: ["C#","WPF","SoftwareDesign"]
 ---
 
 <div class="embed-youtube">
-<iframe width="100%" height="100%" src="https://www.youtube.com/embed/_Q6lRqYrB6Y?si=h4A8z1NngJj1Be-O" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="100%" height="100%" src="https://www.youtube.com/embed/_Q6lRqYrB6Y?si=h4A8z1NngJj1Be-O" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
 # Introduction

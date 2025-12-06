@@ -20,7 +20,7 @@ tags: ["Unreal","GameUI"]
 We have an objective now to collect light bulbs. However, currently there is no way for the user to know how many light bulbs there are to collect, and how many have been collected so far. In this post, I will add a few basic UI elements and some sound to make the game more complete!
 
 <div class="embed-youtube">
-<iframe width="100%" height="100%" src="https://www.youtube.com/embed/ejexwNJ2QHo?si=P4ldoObxf2eucafK" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="100%" height="100%" src="https://www.youtube.com/embed/ejexwNJ2QHo?si=P4ldoObxf2eucafK" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
 

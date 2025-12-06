@@ -16,7 +16,7 @@ a Sudoku board made of emojis seemed like a unique enough twist. Emojis and the 
 the best of friends, but it worked out! I also made it general enough to solve any size of board.
 
 <div class="embed-youtube">
-<iframe width="100%" height="100%" src="https://www.youtube.com/embed/dBd1zxTT5Vo?si=aPRbkyiDReTSSnMu" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="100%" height="100%" src="https://www.youtube.com/embed/dBd1zxTT5Vo?si=aPRbkyiDReTSSnMu" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
 # Backtrack

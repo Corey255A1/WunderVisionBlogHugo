@@ -11,7 +11,7 @@ tags: ["ComputerVision","MachineLearning","Python","Android"]
 This project combined the use of Python, OpenCV, and Keras (TensorFlow). After learning about Word Streak, of course the software engineer in me knew that finding all the words in a grid could be solved with an algorithm. So that was the task I set out to do. 
 
 <div class="embed-youtube">
-<iframe width="100%" height="100%" src="https://www.youtube.com/embed/stluJAXSk-Q" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="100%" height="100%" src="https://www.youtube.com/embed/stluJAXSk-Q" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
 

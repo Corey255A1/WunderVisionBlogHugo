@@ -17,13 +17,13 @@ I wrote the code to distinguish between 3 Road signs. Stop, Turn Left and Turn R
 Here is a demo of the code detecting the road signs.
 
 <div class="embed-youtube">
-<iframe width="100%" height="100%" src="https://www.youtube.com/embed/ndP8KSWO_dY" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="100%" height="100%" src="https://www.youtube.com/embed/ndP8KSWO_dY" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
 Template matching works basically by taking a template image, and sliding it across the whole frame and creating a new image of points representing how similar that area is to the template image. The higher the number the more similar that region is to the template. The Green number in the video goes between 0 and 1, 1 meaning the region is exactly the same as the image. In this video below, I show the side by side of the frame from the web cam on the right, and on the left the template matching output. You can see the bright point representing the area of the matched template.
 
 <div class="embed-youtube">
-<iframe width="100%" height="100%" src="https://www.youtube.com/embed/PNNJyWC3ne0" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="100%" height="100%" src="https://www.youtube.com/embed/PNNJyWC3ne0" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
 Next up, getting this to work on the Raspberry pi and controlling the RC car! #SoftwareEngineering #ComputerVision

@@ -18,7 +18,7 @@ In the previous post I talked about gathering data and data augmentation. This p
 The code for the network trainer is of course on github here: [https://github.com/Corey255A1/PlayingCardsNeuralNet/blob/master/PlayingCardID/PlayingCardID/PlayingCardTrainer.py](https://github.com/Corey255A1/PlayingCardsNeuralNet/blob/master/PlayingCardID/PlayingCardID/PlayingCardTrainer.py)
 
 <div class="embed-youtube">
-<iframe width="100%" height="100%" src="https://www.youtube.com/embed/oPbVpT_USfQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="100%" height="100%" src="https://www.youtube.com/embed/oPbVpT_USfQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
 While training a neural network, there are lots of different ***hyperparameters***. Hyperparameters are input parameters that are chosen before beginning training. Things like, batch size, learning rate, epochs, steps per epoch, training size/validation size ratio, kernal size of the convolution layers, etc. From all of my reading so far into neural nets and hyperparameters, there doesn't seem to be any clear or rules for what these parameters should be. It is really a trial and error game of getting the network to train effectively.

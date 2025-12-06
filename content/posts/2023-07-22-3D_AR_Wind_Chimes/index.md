@@ -11,7 +11,7 @@ tags: ["TypeScript","BabylonJS","AR","WebDev"]
 [Source Code](https://github.com/Corey255A1/3DWindChimes)
 
 <div class="embed-youtube">
-<iframe width="100%" height="100%" src="https://www.youtube.com/embed/wah_pCGYapE" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="100%" height="100%" src="https://www.youtube.com/embed/wah_pCGYapE" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
 I had an idea to create a virtual wind chime. I thought that would be a cool project to combine several aspects of virtual and augmented reality. The first step is to build the wind chime shape. I had to create the model as separate pieces to ensure the physics would work correctly. Once the model was created, then it had to simulate the physics of it blowing in the wind. Once that was seemingly working, adding audio queues upon the collisions. I then took it to the next level and added the augmented reality component.

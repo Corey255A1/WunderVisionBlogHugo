@@ -10,7 +10,7 @@ tags: ["Javascript","BabylonJS"]
 After capturing the screen and passing those images to NodeJS, the next step is to send the updates to the client and render them on the virtual screen.
 
 <div class="embed-youtube">
-<iframe width="100%" height="100%" src="https://www.youtube.com/embed/KFBgEsjaJoc" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="100%" height="100%" src="https://www.youtube.com/embed/KFBgEsjaJoc" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
 The source for the screen capture: [WindowsScreenCaptureLib](https://github.com/Corey255A1/WindowsScreenCaptureLib)

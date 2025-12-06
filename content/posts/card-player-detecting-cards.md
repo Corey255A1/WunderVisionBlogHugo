@@ -16,7 +16,7 @@ tags: ["MachineLearning","ComputerVision","Python"]
 Here is the location of the source code for this project: https://github.com/Corey255A1/PlayingCardsNeuralNet 
 
 <div class="embed-youtube">
-<iframe width="100%" height="100%" src="https://www.youtube.com/embed/nJPVZGcZZyQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="100%" height="100%" src="https://www.youtube.com/embed/nJPVZGcZZyQ" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 </div>
 
 I first had to figure out how to extract out all of the top most cards for labeling. This proved a little challenging since the cards can be offset by various degrees. Also when the stack has several face up ones stacked up, it looks like a single blob during processing. 
