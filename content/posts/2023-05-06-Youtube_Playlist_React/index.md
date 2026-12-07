@@ -47,46 +47,49 @@ Oh well...
 
 The next thing I ran into was how to mute the video. Using the **playerVars: {'mute':1}** when creating the new YT.Player was not working for me. The only thing that worked was adding **&mute=1** to the initial iframe url.
 
-<div style="background: #ffffff; overflow:auto;width:auto;border:solid gray;border-width:.1em .1em .1em .8em;padding:.2em .6em;"><pre style="margin: 0; line-height: 125%"><span style="color: #007700">&lt;iframe</span> 
-    <span style="color: #0000CC">width=</span><span style="background-color: #fff0f0">{this._width}</span> 
-    <span style="color: #0000CC">height=</span><span style="background-color: #fff0f0">{this._height}</span> 
-    <span style="color: #0000CC">src=</span><span style="background-color: #fff0f0">&quot;http://www.youtube.com/embed/B-w86z_gbP8?enablejsapi=1&amp;mute=1&quot;</span> 
-    <span style="color: #0000CC">title=</span><span style="background-color: #fff0f0">&quot;YouTube video player&quot;</span> 
-    <span style="color: #0000CC">frameBorder=</span><span style="background-color: #fff0f0">&quot;0&quot;</span> 
-    <span style="color: #0000CC">allow=</span><span style="background-color: #fff0f0">&quot;accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share&quot;</span> 
-    <span style="color: #0000CC">allowFullScreen</span> 
-    <span style="color: #0000CC">id=</span><span style="background-color: #fff0f0">{this._id}</span> 
-<span style="color: #007700">&gt;&lt;/iframe&gt;</span> 
-</pre></div>
+```
+<iframe 
+    width={this._width} 
+    height={this._height} 
+    src="http://www.youtube.com/embed/B-w86z_gbP8?enablejsapi=1&mute=1" 
+    title="YouTube video player" 
+    frameBorder="0" 
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+    allowFullScreen 
+    id={this._id} 
+></iframe> 
+```
 
 
 Once I finally got that working. I went ahead and connected up the play, pause and loadVideoById. I was able to do those actions and prove that my idea was going to work. 
 I changed a how I was initially going to pass back the controller for the good. 
  
 I made an interface:  
-<div style="background: #ffffff; overflow:auto;width:auto;border:solid gray;border-width:.1em .1em .1em .8em;padding:.2em .6em;"><pre style="margin: 0; line-height: 125%"><span style="color: #008800; font-weight: bold">export</span> <span style="color: #008800; font-weight: bold">interface</span> MediaPlayer{ 
-	play<span style="color: #333333">:</span>()<span style="color: #333333">=&gt;</span><span style="color: #008800; font-weight: bold">void</span>; 
-	pause<span style="color: #333333">:</span>()<span style="color: #333333">=&gt;</span><span style="color: #008800; font-weight: bold">void</span>; 
-    loadVideoById<span style="color: #333333">:</span>(videoId:<span style="color: #333399; font-weight: bold">string</span>, startSeconds:<span style="color: #333399; font-weight: bold">number</span>)<span style="color: #333333">=&gt;</span><span style="color: #008800; font-weight: bold">void</span>; 
+```
+export interface MediaPlayer{ 
+	play:()=>void; 
+	pause:()=>void; 
+    loadVideoById:(videoId:string, startSeconds:number)=>void; 
 }
-</pre></div>
+```
 
 Which the component implements, and the I pass that back up to the parent component through a prop function. 
  
 this.props.setMediaPlayer(this); 
  
 Which allows me to do this: 
- <div style="background: #ffffff; overflow:auto;width:auto;border:solid gray;border-width:.1em .1em .1em .8em;padding:.2em .6em;"><pre style="margin: 0; line-height: 125%"><span style="color: #007700">&lt;div&gt;</span> 
-    <span style="color: #007700">&lt;YoutubePlayer</span> <span style="color: #0000CC">setMediaPlayer=</span><span style="background-color: #fff0f0">{this.setMediaPlayer.bind(this)}</span><span style="color: #007700">&gt;&lt;/YoutubePlayer&gt;</span> 
-<span style="color: #007700">&lt;/div&gt;</span> 
-<span style="color: #007700">&lt;div&gt;</span> 
-    <span style="color: #007700">&lt;button</span> <span style="color: #0000CC">onClick=</span><span style="background-color: #fff0f0">{()=</span><span style="color: #007700">&gt;</span>{this._mediaPlayer?.loadVideoById(&quot;Qt0-9mO-ZXY&quot;,0)}}&gt;SkipBack<span style="color: #007700">&lt;/button&gt;</span> 
-    <span style="color: #007700">&lt;button</span> <span style="color: #0000CC">onClick=</span><span style="background-color: #fff0f0">{()=</span><span style="color: #007700">&gt;</span>{this._mediaPlayer?.play()}}&gt;Play<span style="color: #007700">&lt;/button&gt;</span> 
-    <span style="color: #007700">&lt;button</span> <span style="color: #0000CC">onClick=</span><span style="background-color: #fff0f0">{()=</span><span style="color: #007700">&gt;</span>{this._mediaPlayer?.pause()}}&gt;Pause<span style="color: #007700">&lt;/button&gt;</span> 
-    <span style="color: #007700">&lt;button</span> <span style="color: #0000CC">onClick=</span><span style="background-color: #fff0f0">{()=</span><span style="color: #007700">&gt;</span>{this._mediaPlayer?.loadVideoById(&quot;viIQYswj1Rk&quot;,0)}}&gt;SkipForward<span style="color: #007700">&lt;/button&gt;</span> 
-<span style="color: #007700">&lt;/div&gt;</span> 
+ ```
+<div> 
+    <YoutubePlayer setMediaPlayer={this.setMediaPlayer.bind(this)}></YoutubePlayer> 
+</div> 
+<div> 
+    <button onClick={()=>{this._mediaPlayer?.loadVideoById("Qt0-9mO-ZXY",0)}}>SkipBack</button> 
+    <button onClick={()=>{this._mediaPlayer?.play()}}>Play</button> 
+    <button onClick={()=>{this._mediaPlayer?.pause()}}>Pause</button> 
+    <button onClick={()=>{this._mediaPlayer?.loadVideoById("viIQYswj1Rk",0)}}>SkipForward</button> 
+</div> 
  
-</pre></div>
+```
 
 
 This all works great when the iframe is initialized with a URL. I tried a bunch of different things trying to not initialize the iframe with a url, when I discovered that just using the embedded url without an ID, works exactly how I wanted,
@@ -117,23 +120,24 @@ The next thing to do is feed our player with the videos from our playlist! To do
  
 What I did was from the PlaybackComponent, I have a callback that is invoked when the controls on the playback controller are invoked. I used an enum to set the possible playback controller events 
 
-<div style="background: #ffffff; overflow:auto;width:auto;border:solid gray;border-width:.1em .1em .1em .8em;padding:.2em .6em;"><pre style="margin: 0; line-height: 125%"><span style="color: #008800; font-weight: bold">export</span> <span style="color: #008800; font-weight: bold">enum</span> PlaybackControllerEvent { 
-    Paused <span style="color: #333333">=</span> <span style="color: #0000DD; font-weight: bold">0</span>, 
-    Playing <span style="color: #333333">=</span> <span style="color: #0000DD; font-weight: bold">1</span>, 
-    Next <span style="color: #333333">=</span> <span style="color: #0000DD; font-weight: bold">2</span>, 
-    Previous <span style="color: #333333">=</span> <span style="color: #0000DD; font-weight: bold">3</span>, 
+```
+export enum PlaybackControllerEvent { 
+    Paused = 0, 
+    Playing = 1, 
+    Next = 2, 
+    Previous = 3, 
 } 
  
-<span style="color: #888888">// YouTube States </span>
-<span style="color: #008800; font-weight: bold">export</span> <span style="color: #008800; font-weight: bold">enum</span> PlayerState { 
-    Uninitialized <span style="color: #333333">=</span> <span style="color: #333333">-</span><span style="color: #0000DD; font-weight: bold">1</span>, 
-    Ended <span style="color: #333333">=</span> <span style="color: #0000DD; font-weight: bold">0</span>, 
-    Playing <span style="color: #333333">=</span> <span style="color: #0000DD; font-weight: bold">1</span>, 
-    Paused <span style="color: #333333">=</span> <span style="color: #0000DD; font-weight: bold">2</span>, 
-    Buffering <span style="color: #333333">=</span> <span style="color: #0000DD; font-weight: bold">3</span>, 
-    Cued <span style="color: #333333">=</span> <span style="color: #0000DD; font-weight: bold">5</span> 
+// YouTube States 
+export enum PlayerState { 
+    Uninitialized = -1, 
+    Ended = 0, 
+    Playing = 1, 
+    Paused = 2, 
+    Buffering = 3, 
+    Cued = 5 
 }
-</pre></div>
+```
 
 The single PlaybackEvent calls a function in the App to move the playlist index. 
 

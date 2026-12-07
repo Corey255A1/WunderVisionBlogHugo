@@ -38,8 +38,8 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
 
   --header-height: 64px;
-  --container-max: 1140px;
-  --prose-max: 74ch;
+  --container-max: 1380px;
+  --prose-max: 86ch;
 }
 
 [data-theme="light"] {
