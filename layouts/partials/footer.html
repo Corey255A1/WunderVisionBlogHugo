@@ -1,5 +1,12 @@
-{{ define "footer" }}
-<footer class="menu color1">
-WunderVision 2025 - Built with <a href="https://gohugo.io" target="_blank">Hugo</a>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      &copy; {{ now.Year }} {{ .Site.Title }} &middot; Built with <a href="https://gohugo.io" target="_blank" rel="noopener noreferrer">Hugo</a>
+    </div>
+    <div class="footer-links">
+      <a href="{{ .Site.Params.github }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="/index.xml">RSS</a>
+      <a href="/tags/">Tags</a>
+    </div>
+  </div>
 </footer>
-{{ end }}

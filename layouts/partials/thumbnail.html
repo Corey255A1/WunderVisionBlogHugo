@@ -1,0 +1,15 @@
+{{- $thumb := .Params.thumbnail | default "" -}}
+{{- if eq $thumb "" -}}
+  {{- "/images/wundervisionbot_sd.png" -}}
+{{- else if or (hasPrefix $thumb "/") (hasPrefix $thumb "http://") (hasPrefix $thumb "https://") -}}
+  {{- $thumb -}}
+{{- else -}}
+  {{- $res := .Resources.Get $thumb -}}
+  {{- if $res -}}
+    {{- $res.RelPermalink -}}
+  {{- else if .Params.bundle -}}
+    {{- printf "%s%s" .RelPermalink $thumb -}}
+  {{- else -}}
+    {{- $thumb -}}
+  {{- end -}}
+{{- end -}}

@@ -1,29 +1,34 @@
 {{ define "main" }}
-    <div class="content">
-      <h2 style="text-align: center; text-transform: uppercase;">{{ .Title }}</h2>
-      <ul class="list-group">
-        {{ range .Pages }}
-        <li class="card color3">
-            <div>
-              {{ if eq .Params.thumbnail ""}}
-              <img class="thumbnail" src="/images/wundervisionbot_sd.png">
-              {{ else }}
-              <img class="thumbnail" src="{{ .Params.thumbnail }}">        
-              {{ end }}
-            </div>
-            <div>
-              <h3>{{ .Title }}</h3>
-              <div>
-                {{ .Content | safeHTML }}
-              </div>
-              {{ if isset .Params "blog_link"}}
-              <a class="btn color2" href="{{ .Params.blog_link }}">Blog Post</a>
-              {{ end }}
-              <a class="btn color2" href="{{ .Params.demo_link }}">Demo</a>
-              <a class="btn color2" href="{{ .Params.github_link }}">GitHub</a>
-            </div>
-        </li>
-        {{ end }}
-        </ul>
-    </div>
+<div class="container">
+  <div class="page-header">
+    <h1>{{ .Title }}</h1>
+    <p class="page-subtitle">Interactive demos, tools, and personal projects.</p>
+  </div>
+
+  <ul class="card-grid">
+    {{- range .Pages.ByDate.Reverse }}
+    {{- $thumb := partial "thumbnail.html" . -}}
+    <li class="project-card">
+      <img class="project-card-thumb" src="{{ $thumb }}" alt="{{ .Title }}" loading="lazy" decoding="async">
+      <div class="project-card-body">
+        <h3>{{ .Title }}</h3>
+        <div class="project-card-desc">
+          {{ .Content }}
+        </div>
+        <div class="project-actions">
+          {{- with .Params.demo_link }}
+          <a class="btn btn-primary btn-sm" href="{{ . }}"{{ if hasPrefix . "http" }} target="_blank" rel="noopener noreferrer"{{ end }}>Demo</a>
+          {{- end }}
+          {{- with .Params.blog_link }}
+          <a class="btn btn-sm" href="{{ . }}">Blog Post</a>
+          {{- end }}
+          {{- with .Params.github_link }}
+          <a class="btn btn-sm" href="{{ . }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+          {{- end }}
+        </div>
+      </div>
+    </li>
+    {{- end }}
+  </ul>
+</div>
 {{ end }}

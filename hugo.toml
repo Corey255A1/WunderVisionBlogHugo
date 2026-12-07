@@ -1,0 +1,50 @@
+baseURL = 'https://www.wundervisionengineering.com/'
+languageCode = 'en-us'
+title = 'WunderVision'
+enableRobotsTXT = true
+
+[pagination]
+  pagerSize = 10
+
+[params]
+  author = 'Corey'
+  description = 'Software engineering blog posts and personal projects by WunderVision.'
+  github = 'https://github.com/Corey255A1'
+  defaultImage = '/images/wundervisionbot_sd.png'
+
+[outputs]
+  home = ['HTML', 'RSS', 'JSON']
+
+[menu]
+  [[menu.main]]
+    name = 'Home'
+    pageRef = '/'
+    url = '/'
+    weight = 10
+  [[menu.main]]
+    name = 'Blog'
+    pageRef = '/posts'
+    url = '/posts/'
+    weight = 20
+  [[menu.main]]
+    name = 'Projects'
+    pageRef = '/projects'
+    url = '/projects/'
+    weight = 30
+  [[menu.main]]
+    name = 'Tags'
+    pageRef = '/tags'
+    url = '/tags/'
+    weight = 40
+
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = true # Preserve legacy HTML embeds/tables in existing posts
+  [markup.tableOfContents]
+    startLevel = 1
+    endLevel = 3
+    ordered = false
+  [markup.highlight]
+    noClasses = false
+    lineNos = false
+    guessSyntax = true

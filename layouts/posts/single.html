@@ -1,15 +1,68 @@
 {{ define "main" }}
-{{ $tags := (.GetTerms "tags")}}
-<div class="content border color3">
-    <h1>{{ .Title }}</h1>
-    {{ if $tags }}
-        <ul class="tagcluster">
-            {{ range  $tags}}
-                <li style="float:left;"><a href="{{ replace .Permalink "#" "%23"}}">{{ .LinkTitle }}</a></li>
-            {{ end }}
-        </ul>
-    </br>
-    {{ end }}
-    {{ .Content | safeHTML }}
+{{- $tags := .GetTerms "tags" -}}
+{{- $hasToc := and (gt (len .TableOfContents) 40) (in .TableOfContents "<li") -}}
+<div class="container">
+  <div class="article-layout{{ if $hasToc }} article-layout--with-toc{{ end }}">
+    <div>
+      <article class="article-main">
+        <header class="article-header">
+          <div class="post-meta">
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+            <span>&middot;</span>
+            <span>{{ .ReadingTime }} min read</span>
+          </div>
+          <h1>{{ .Title }}</h1>
+          {{- if $tags }}
+          <div class="article-tags">
+            {{- range $tags }}
+            <a class="tag-chip" href="{{ replace .RelPermalink "#" "%23" }}">{{ .LinkTitle }}</a>
+            {{- end }}
+          </div>
+          {{- end }}
+        </header>
+
+        {{- if $hasToc }}
+        <details class="toc-mobile">
+          <summary>Table of Contents</summary>
+          <nav class="toc-nav" aria-label="Table of contents">
+            {{ .TableOfContents }}
+          </nav>
+        </details>
+        {{- end }}
+
+        <div class="prose">
+          {{ .Content }}
+        </div>
+      </article>
+
+      {{- if or .PrevInSection .NextInSection }}
+      <nav class="post-nav" aria-label="Post navigation">
+        {{- with .PrevInSection }}
+        <a class="post-nav-card" href="{{ .RelPermalink }}">
+          <span class="post-nav-label">&larr; Older Post</span>
+          <span class="post-nav-title">{{ .Title }}</span>
+        </a>
+        {{- else }}
+        <div></div>
+        {{- end }}
+        {{- with .NextInSection }}
+        <a class="post-nav-card post-nav-card--next" href="{{ .RelPermalink }}">
+          <span class="post-nav-label">Newer Post &rarr;</span>
+          <span class="post-nav-title">{{ .Title }}</span>
+        </a>
+        {{- end }}
+      </nav>
+      {{- end }}
+    </div>
+
+    {{- if $hasToc }}
+    <aside class="toc-desktop" aria-label="Table of contents">
+      <h2 class="toc-title">On this page</h2>
+      <nav class="toc-nav">
+        {{ .TableOfContents }}
+      </nav>
+    </aside>
+    {{- end }}
+  </div>
 </div>
 {{ end }}

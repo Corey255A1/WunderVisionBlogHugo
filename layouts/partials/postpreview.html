@@ -1,20 +1,32 @@
-<a class="card color3" href="{{ .Permalink }}">
-    <div>
-        {{ if eq .Params.thumbnail ""}}
-        <img class="thumbnail" src="/images/wundervisionbot_sd.png">
-        {{ else }}
-        {{if eq .Params.bundle true}}
-        <img class="thumbnail" src="{{ .Permalink }}{{ .Params.thumbnail }}">
-        {{ else }}
-        <img class="thumbnail" src="{{ .Params.thumbnail }}">
-        {{ end }}
-        {{ end }}
+{{- $page := . -}}
+{{- $vertical := false -}}
+{{- if reflect.IsMap . -}}
+  {{- $page = .page -}}
+  {{- $vertical = .vertical | default false -}}
+{{- end -}}
+{{- $thumb := partial "thumbnail.html" $page -}}
+<article class="post-card{{ if $vertical }} post-card--vertical{{ end }}">
+  <a class="post-card-thumb-link" href="{{ $page.RelPermalink }}" aria-hidden="true" tabindex="-1">
+    <img class="post-card-thumb" src="{{ $thumb }}" alt="" loading="lazy" decoding="async">
+  </a>
+  <div class="post-card-body">
+    <div class="post-meta">
+      <time datetime="{{ $page.Date.Format "2006-01-02" }}">{{ $page.Date.Format "Jan 2, 2006" }}</time>
+      <span>&middot;</span>
+      <span>{{ $page.ReadingTime }} min read</span>
     </div>
-    <div>
-        <h3>{{ .Title }}</h3>
-        {{ .Date.Format "2006-01-02" }}
-        <div>
-            {{ .Summary }}
-        </div>
+    <h3 class="post-card-title">
+      <a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a>
+    </h3>
+    {{- with $page.Summary }}
+    <p class="post-card-summary">{{ . | plainify }}</p>
+    {{- end }}
+    {{- with ($page.GetTerms "tags") }}
+    <div class="post-card-tags">
+      {{- range first 4 . }}
+      <a class="tag-chip" href="{{ replace .RelPermalink "#" "%23" }}">{{ .LinkTitle }}</a>
+      {{- end }}
     </div>
-</a>
+    {{- end }}
+  </div>
+</article>

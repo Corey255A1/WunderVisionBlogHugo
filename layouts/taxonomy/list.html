@@ -1,7 +1,19 @@
-{{ define "main"}}
-<ul>
-    {{ range .Data.Terms.Alphabetical }}
-            <li><a href="{{ .Page.Permalink }}">{{ .Page.Title }}</a> ({{ .Count }})</li>
-    {{ end }}
-</ul>
+{{ define "main" }}
+<div class="container">
+  <div class="page-header">
+    <h1>{{ .Title }}</h1>
+    <p class="page-subtitle">Browse all {{ len .Data.Terms }} topics across the blog.</p>
+  </div>
+
+  <ul class="tag-cloud">
+    {{- range .Data.Terms.ByCount }}
+    <li class="tag-cloud-item">
+      <a href="{{ replace .Page.RelPermalink "#" "%23" }}">
+        <span>{{ .Page.Title }}</span>
+        <span class="tag-count">{{ .Count }}</span>
+      </a>
+    </li>
+    {{- end }}
+  </ul>
+</div>
 {{ end }}

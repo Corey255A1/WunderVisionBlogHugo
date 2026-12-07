@@ -57,7 +57,7 @@ There are a lot of different sections and types of information that can be store
 A JPEG image starts with a 16 bit SOI (Start of Image) 0xFFD8.
 The next 16 bits indicates the potential start of an Application section. 0xFFE1 is APP1 and that is the EXIF section.
 
-<table style="color:black; width:100%; border:1px solid black;">
+<table>
 <colgroup>
 <col style="width:100px">
 <col>

@@ -1,23 +1,67 @@
-{{ define "main"}}
-<div class="homepage center" style="background-image: url('/images/cyberbackground_sm.jpg');  background-position: center; background-repeat:no-repeat; background-size:cover;">
-    <div class="overlay">
-        <h1>WunderVision</h1>
-        <img class="large" src="/images/wundervisionbot_sd.png" alt="WunderVision Bot Logo">
-        <p>Here you will find Blog Posts about various software engineering topics and Personal Projects that I've developed far enough along to demo.</p>
-        <h3>Recent Posts</h3>
-        <ul class="list-group thin">
-            {{ range (( last 3 ( where .Site.RegularPages "Type" "posts" ).ByDate ).Reverse) }}
-            <li>
-                <a class="thin-card" href="{{ .Permalink }}">
-                    <div><h3>{{ .Date.Format "2006-01-02" }} - {{ .Title }}</h3></div>
-                    <div>
-                        {{ .Summary }}
-                    </div>
-                </a>
-            </li>
-            {{ end }}
-        </ul>
+{{ define "main" }}
+<section class="hero">
+  <div class="container hero-inner">
+    <img class="hero-avatar" src="/images/wundervisionbot_sd.png" alt="WunderVision Bot Logo" width="168" height="168">
+    <div class="hero-content">
+      <h1>{{ .Site.Title }}</h1>
+      <p>Software engineering blog posts, experiments, and personal projects developed far enough along to demo.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/posts/">Read the Blog</a>
+        <a class="btn" href="/projects/">Explore Projects</a>
+        <button type="button" class="btn" data-open-search>Search Site</button>
+      </div>
     </div>
-</div>
+  </div>
+</section>
 
+<section class="home-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Recent Posts</h2>
+      <a class="section-link" href="/posts/">View all posts &rarr;</a>
+    </div>
+    <ul class="card-grid">
+      {{- range first 6 (where .Site.RegularPages "Section" "posts").ByDate.Reverse }}
+      <li>
+        {{- partial "postpreview.html" (dict "page" . "vertical" true) -}}
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</section>
+
+{{- $projects := (where .Site.RegularPages "Section" "projects").ByDate.Reverse -}}
+{{- if $projects }}
+<section class="home-section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Featured Projects</h2>
+      <a class="section-link" href="/projects/">View all projects &rarr;</a>
+    </div>
+    <ul class="card-grid">
+      {{- range first 3 $projects }}
+      {{- $thumb := partial "thumbnail.html" . -}}
+      <li class="project-card">
+        <img class="project-card-thumb" src="{{ $thumb }}" alt="{{ .Title }}" loading="lazy" decoding="async">
+        <div class="project-card-body">
+          <h3>{{ .Title }}</h3>
+          <div class="project-card-desc">{{ .Content }}</div>
+          <div class="project-actions">
+            {{- with .Params.demo_link }}
+            <a class="btn btn-primary btn-sm" href="{{ . }}"{{ if hasPrefix . "http" }} target="_blank" rel="noopener noreferrer"{{ end }}>Demo</a>
+            {{- end }}
+            {{- with .Params.blog_link }}
+            <a class="btn btn-sm" href="{{ . }}">Blog Post</a>
+            {{- end }}
+            {{- with .Params.github_link }}
+            <a class="btn btn-sm" href="{{ . }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+            {{- end }}
+          </div>
+        </div>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</section>
+{{- end }}
 {{ end }}

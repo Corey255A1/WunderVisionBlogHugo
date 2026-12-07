@@ -1,15 +1,36 @@
 {{ define "main" }}
-{{ $tags := (.GetTerms "tags")}}
-<div class="content color3">
-    <h1>{{ .Title }}</h1>
-    {{ if $tags }}
-        <ul class="tagcluster">
-            {{ range  $tags}}
-                <li style="float:left;"><a href="{{ replace .Permalink "#" "%23"}}">{{ .LinkTitle }}</a></li>
-            {{ end }}
-        </ul>
-    </br>
-    {{ end }}
-    {{ .Content | safeHTML }}
+{{- $tags := .GetTerms "tags" -}}
+<div class="container">
+  <div class="article-layout">
+    <article class="article-main">
+      <header class="article-header">
+        <div class="post-meta">
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+        </div>
+        <h1>{{ .Title }}</h1>
+        {{- if $tags }}
+        <div class="article-tags">
+          {{- range $tags }}
+          <a class="tag-chip" href="{{ replace .RelPermalink "#" "%23" }}">{{ .LinkTitle }}</a>
+          {{- end }}
+        </div>
+        {{- end }}
+      </header>
+      <div class="prose">
+        {{ .Content }}
+      </div>
+      <div class="project-actions" style="margin-top: 1.5rem;">
+        {{- with .Params.demo_link }}
+        <a class="btn btn-primary" href="{{ . }}"{{ if hasPrefix . "http" }} target="_blank" rel="noopener noreferrer"{{ end }}>Launch Demo</a>
+        {{- end }}
+        {{- with .Params.blog_link }}
+        <a class="btn" href="{{ . }}">Read Blog Post</a>
+        {{- end }}
+        {{- with .Params.github_link }}
+        <a class="btn" href="{{ . }}" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+        {{- end }}
+      </div>
+    </article>
+  </div>
 </div>
 {{ end }}
