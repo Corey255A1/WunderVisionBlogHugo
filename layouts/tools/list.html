@@ -1,0 +1,56 @@
+{{ define "main" }}
+<div class="container">
+  <div class="page-header">
+    <h1>{{ .Title | default "Browser Tools" }}</h1>
+    <p class="page-subtitle">Single-page utilities that run entirely in your browser — no accounts, no uploads.</p>
+  </div>
+
+  {{- if .Pages }}
+  <ul class="card-grid">
+    {{- range .Pages.ByDate.Reverse }}
+    {{- $page := . -}}
+    <li class="tool-card">
+      {{- if $page.Params.thumbnail }}
+      {{- $thumb := partial "thumbnail.html" $page -}}
+      <a href="{{ $page.RelPermalink }}">
+        <img class="project-card-thumb" src="{{ $thumb }}" alt="{{ $page.Title }}" loading="lazy" decoding="async">
+      </a>
+      {{- end }}
+      <div class="tool-card-body">
+        <div class="tool-card-header">
+          <h3><a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a></h3>
+          {{- if $page.Params.client_side }}
+          <span class="tool-badge">100% in browser</span>
+          {{- end }}
+        </div>
+        {{- with ($page.Params.summary | default $page.Description) }}
+        <p class="tool-card-desc">{{ . }}</p>
+        {{- end }}
+        {{- with ($page.GetTerms "tags") }}
+        <div class="post-card-tags" style="margin-bottom: 1rem;">
+          {{- range . }}
+          <a class="tag-chip" href="{{ replace .RelPermalink "#" "%23" }}">{{ .LinkTitle }}</a>
+          {{- end }}
+        </div>
+        {{- end }}
+        <div class="project-actions">
+          <a class="btn btn-primary btn-sm" href="{{ $page.RelPermalink }}">Open Tool</a>
+          {{- with $page.Params.offline_url }}
+          <a class="btn btn-sm" href="{{ . }}" download>Offline HTML</a>
+          {{- end }}
+          {{- with $page.Params.blog_link }}
+          <a class="btn btn-sm" href="{{ . }}">Blog Post</a>
+          {{- end }}
+          {{- with $page.Params.github_link }}
+          <a class="btn btn-sm" href="{{ . }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+          {{- end }}
+        </div>
+      </div>
+    </li>
+    {{- end }}
+  </ul>
+  {{- else }}
+  <p class="page-subtitle">No tools published yet.</p>
+  {{- end }}
+</div>
+{{ end }}

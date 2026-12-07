@@ -1,0 +1,61 @@
+{{ define "head" }}
+  {{- $cssName := .Params.tool_css | default "app.css" -}}
+  {{- with .Resources.Get $cssName }}
+    {{- $css := . | fingerprint -}}
+    <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
+  {{- end }}
+{{ end }}
+
+{{ define "main" }}
+<div class="container">
+  <header class="tool-page-header">
+    <a class="tool-back-link" href="/tools/">&larr; All Tools</a>
+    <div class="tool-header-row">
+      <div class="tool-header-copy">
+        <div class="tool-title-line">
+          <h1>{{ .Title }}</h1>
+          {{- if .Params.client_side }}
+          <span class="tool-badge">100% client-side &middot; Nothing is uploaded</span>
+          {{- end }}
+        </div>
+        {{- with (.Params.summary | default .Description) }}
+        <p class="page-subtitle">{{ . }}</p>
+        {{- end }}
+      </div>
+      {{- if or .Params.offline_url .Params.github_link .Params.blog_link }}
+      <div class="tool-header-actions">
+        {{- with .Params.offline_url }}
+        <a class="btn btn-sm" href="{{ . }}" download>Download Offline HTML</a>
+        {{- end }}
+        {{- with .Params.blog_link }}
+        <a class="btn btn-sm" href="{{ . }}">Blog Post</a>
+        {{- end }}
+        {{- with .Params.github_link }}
+        <a class="btn btn-sm" href="{{ . }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+        {{- end }}
+      </div>
+      {{- end }}
+    </div>
+  </header>
+
+  <div id="{{ .Params.mount_id | default "app" }}" class="wv-tool-host" data-wv-embedded="true">
+    <noscript>
+      <p class="tool-noscript">{{ .Title }} needs JavaScript to run. Everything is processed locally in your browser.</p>
+    </noscript>
+  </div>
+
+  {{- $jsName := .Params.tool_js | default "app.js" -}}
+  {{- with .Resources.Get $jsName }}
+    {{- $js := . | fingerprint -}}
+    <script type="module" src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}"></script>
+  {{- end }}
+
+  {{- if .Content }}
+  <section class="tool-docs">
+    <div class="prose">
+      {{ .Content }}
+    </div>
+  </section>
+  {{- end }}
+</div>
+{{ end }}

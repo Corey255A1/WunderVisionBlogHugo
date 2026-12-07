@@ -32,6 +32,11 @@ enableRobotsTXT = true
     url = '/projects/'
     weight = 30
   [[menu.main]]
+    name = 'Tools'
+    pageRef = '/tools'
+    url = '/tools/'
+    weight = 35
+  [[menu.main]]
     name = 'Tags'
     pageRef = '/tags'
     url = '/tags/'

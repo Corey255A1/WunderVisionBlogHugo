@@ -27,6 +27,7 @@
     <link rel="stylesheet" href="{{ $styles.RelPermalink }}" integrity="{{ $styles.Data.Integrity }}">
     {{- $js := resources.Get "js/main.js" | minify | fingerprint -}}
     <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+    {{- block "head" . -}}{{- end -}}
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to content</a>

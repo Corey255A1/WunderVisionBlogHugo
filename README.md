@@ -24,6 +24,16 @@ hugo new posts/YYYY-MM-DD-my-post-slug/index.md
 
 Place post images alongside `index.md` and reference the thumbnail filename in frontmatter (`thumbnail: "thumb.jpg"`).
 
+### Adding a Browser Tool
+
+Single-page browser tools live as Hugo leaf page bundles under `content/tools/<slug>/`:
+
+```bash
+hugo new tools/<slug>/index.md
+```
+
+Place the compiled `app.js` and `app.css` alongside `index.md` (and any optional standalone offline HTML file in `static/tools/<slug>/` referenced by `offline_url`). Hugo wraps the tool in the standard WunderVision layout and fingerprints its assets automatically.
+
 ## Deployment
 
 Pushes to `main` automatically build with Hugo Extended and deploy to Azure Static Web Apps via [.github/workflows/azure-static-web-apps-salmon-mud-0b90ca30f.yml](.github/workflows/azure-static-web-apps-salmon-mud-0b90ca30f.yml).

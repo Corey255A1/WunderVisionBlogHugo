@@ -1,5 +1,5 @@
 {{- $items := slice -}}
-{{- range (where .Site.RegularPages "Section" "in" (slice "posts" "projects")).ByDate.Reverse -}}
+{{- range (where .Site.RegularPages "Section" "in" (slice "posts" "projects" "tools")).ByDate.Reverse -}}
   {{- $items = $items | append (dict
     "title" .Title
     "permalink" .RelPermalink
